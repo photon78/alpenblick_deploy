@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<krpano>
+  <!--
+    Gipfelbeschriftung Hotel Alpenblick (Mouseover-Tooltips)
+    Eingebunden in alpenblickpano.xml per <include url="%FIRSTXML%/gipfel.xml"/>.
+    Positionen: ath = horizontal (Grad, rechts positiv), atv = vertikal (Grad, oben negativ).
+    Texte: <data name="en_g_..."> unten. Anpassen und neu laden, sonst nichts ändern.
+  -->
+
+  <!-- Stil: Gipfel (Ring mit Punkt) -->
+  <style name="gipfelspot"
+         url="%FIRSTXML%/gipfel_marker.png"
+         distorted="false" scale="0.5" zorder="2"
+         onhover="showTooltip('hotspot');"
+         onout="hideTooltip();"
+         onclick="ifnot(device.desktop, showTooltip('hotspot'); delayedcall(3, hideTooltip()); );"
+         />
+  <!-- Stil: Orte / Täler / Richtungen (schlichter Ring) -->
+  <style name="ortspot"
+         url="%FIRSTXML%/ort_marker.png"
+         distorted="false" scale="0.5" zorder="2" alpha="0.8"
+         onhover="showTooltip('hotspot');"
+         onout="hideTooltip();"
+         onclick="ifnot(device.desktop, showTooltip('hotspot'); delayedcall(3, hideTooltip()); );"
+         />
+
+  <events name="gipfelevents" keep="true" onnewpano="gipfel_setup();" />
+
+  <action name="gipfel_setup">
+    <!-- weiter hineinzoomen erlauben (Panotour-Vorgabe 40), damit nahe Gipfel wie Nadelhorn/Dom einzeln anwählbar sind -->
+    set(view.fovmin, 20);
+    if(xml.scene == pano11, gipfel_pano11(); );
+    if(xml.scene == pano9, gipfel_pano9(); );
+  </action>
+
+  <!-- gipfel_add(name, stil, ath, atv) -->
+  <action name="gipfel_add">
+    addhotspot(%1);
+    hotspot[%1].loadstyle(%2);
+    set(hotspot[%1].ath, %3);
+    set(hotspot[%1].atv, %4);
+    set(hotspot[%1].tooltip, %1);
+  </action>
+
+  <!-- Szene "Hotel Alpenblick" (Bodenpanorama) -->
+  <action name="gipfel_pano11">
+    gipfel_add(g_wannihorn, gipfelspot, -151.95, -9.17);
+    gipfel_add(g_strahlhorn, gipfelspot, -150.62, -9.22);
+    gipfel_add(g_hogleifa, gipfelspot, -149.70, -9.38);
+    gipfel_add(g_jolital, ortspot, -147.80, -8.70);
+    gipfel_add(g_wilerhorn, gipfelspot, -142.58, -9.50);
+    gipfel_add(g_bietschgletscher, ortspot, -138.00, -8.00);
+    gipfel_add(g_bietschtal, ortspot, -136.20, -7.10);
+    gipfel_add(g_bietschhorn, gipfelspot, -127.50, -11.60);
+    gipfel_add(g_wiwannihorn, gipfelspot, -125.95, -10.70);
+    gipfel_add(g_baltschiedertal, ortspot, -121.50, -8.30);
+    gipfel_add(g_stockhorn, gipfelspot, -118.35, -9.18);
+    gipfel_add(g_breithorn, gipfelspot, -114.80, -8.95);
+    gipfel_add(g_simelihorn, gipfelspot, 22.80, -9.00);
+    gipfel_add(g_gspon, ortspot, 30.86, -4.22);
+    gipfel_add(g_richtung_moro, ortspot, 41.67, -1.82);
+    gipfel_add(g_richtung_saasfee, ortspot, 42.95, -0.49);
+    gipfel_add(g_staldenried, ortspot, 44.33, 4.14);
+    gipfel_add(g_lammenhorn, gipfelspot, 48.63, -6.80);
+    gipfel_add(g_schilthorn, gipfelspot, 50.28, -7.33);
+    gipfel_add(g_balfrin, gipfelspot, 53.88, -8.04);
+    gipfel_add(g_balfrin_nw, gipfelspot, 55.43, -8.28);
+    gipfel_add(g_distelhorn, gipfelspot, 55.79, -7.61);
+    gipfel_add(g_hannigalp, ortspot, 57.29, -4.81);
+    gipfel_add(g_lenzspitze, gipfelspot, 57.37, -7.92);
+    gipfel_add(g_nadelhorn, gipfelspot, 58.58, -8.25);
+    gipfel_add(g_dom, gipfelspot, 59.27, -8.15);
+    gipfel_add(g_duerrenhorn, gipfelspot, 62.65, -7.96);
+    gipfel_add(g_gugla, gipfelspot, 67.50, -6.30);
+  </action>
+
+  <!-- Szene "Zeneggen" (Drohnenpanorama) -->
+  <action name="gipfel_pano9">
+    gipfel_add(g_chistehorn, gipfelspot, -127.55, -7.15);
+    gipfel_add(g_wannihorn, gipfelspot, -120.12, -7.97);
+    gipfel_add(g_strahlhorn, gipfelspot, -118.81, -8.23);
+    gipfel_add(g_hogleifa, gipfelspot, -117.82, -8.27);
+    gipfel_add(g_jolital, ortspot, -116.01, -7.66);
+    gipfel_add(g_wilerhorn, gipfelspot, -110.74, -8.42);
+    gipfel_add(g_bietschgletscher, ortspot, -106.18, -6.81);
+    gipfel_add(g_bietschtal, ortspot, -104.49, -5.88);
+    gipfel_add(g_bietschhorn, gipfelspot, -95.48, -10.43);
+    gipfel_add(g_wiwannihorn, gipfelspot, -94.30, -9.38);
+    gipfel_add(g_baltschiedertal, ortspot, -89.71, -6.94);
+    gipfel_add(g_stockhorn, gipfelspot, -86.40, -7.95);
+    gipfel_add(g_breithorn, gipfelspot, -82.76, -7.78);
+    gipfel_add(g_simelihorn, gipfelspot, 55.51, -9.68);
+    gipfel_add(g_gspon, ortspot, 64.12, -4.98);
+    gipfel_add(g_richtung_moro, ortspot, 74.03, -2.92);
+    gipfel_add(g_richtung_saasfee, ortspot, 75.47, -1.58);
+    gipfel_add(g_mittaghorn, gipfelspot, 75.73, -4.97);
+    gipfel_add(g_staldenried, ortspot, 77.87, 3.15);
+    gipfel_add(g_lammenhorn, gipfelspot, 81.00, -7.97);
+    gipfel_add(g_schilthorn, gipfelspot, 82.74, -8.53);
+    gipfel_add(g_balfrin, gipfelspot, 86.36, -9.21);
+    gipfel_add(g_balfrin_nw, gipfelspot, 87.64, -9.54);
+    gipfel_add(g_distelhorn, gipfelspot, 88.49, -8.74);
+    gipfel_add(g_lenzspitze, gipfelspot, 89.78, -9.15);
+    gipfel_add(g_hannigalp, ortspot, 90.18, -5.92);
+    gipfel_add(g_nadelhorn, gipfelspot, 90.94, -9.29);
+    gipfel_add(g_dom, gipfelspot, 91.66, -9.39);
+    gipfel_add(g_duerrenhorn, gipfelspot, 95.12, -9.18);
+    gipfel_add(g_gugla, gipfelspot, 100.01, -7.56);
+  </action>
+
+  <!-- Tooltip-Texte (Panotour liest "<sprache>_<tooltip>", Sprache ist "en") -->
+  <data name="en_g_balfrin"><![CDATA[Balfrin 3796 m]]></data>
+  <data name="en_g_balfrin_nw"><![CDATA[Balfrin Nordwestgipfel 3783 m]]></data>
+  <data name="en_g_baltschiedertal"><![CDATA[Baltschiedertal]]></data>
+  <data name="en_g_bietschgletscher"><![CDATA[Bietschgletscher]]></data>
+  <data name="en_g_bietschhorn"><![CDATA[Bietschhorn 3934 m]]></data>
+  <data name="en_g_bietschtal"><![CDATA[Bietschtal]]></data>
+  <data name="en_g_breithorn"><![CDATA[Breithorn 3784 m]]></data>
+  <data name="en_g_chistehorn"><![CDATA[Chistehorn 2787 m]]></data>
+  <data name="en_g_distelhorn"><![CDATA[Distelhorn 2830 m]]></data>
+  <data name="en_g_dom"><![CDATA[Dom 4546 m · Stecknadelhorn 4240 m (davor Platthorn 3246 m und Seetalhorn 3036 m)]]></data>
+  <data name="en_g_duerrenhorn"><![CDATA[Dürrenhorn 4035 m]]></data>
+  <data name="en_g_gspon"><![CDATA[Gspon]]></data>
+  <data name="en_g_gugla"><![CDATA[Gugla 3377 m]]></data>
+  <data name="en_g_hannigalp"><![CDATA[Hannigalp]]></data>
+  <data name="en_g_hogleifa"><![CDATA[Hogleifa 3276 m]]></data>
+  <data name="en_g_jolital"><![CDATA[Jolital]]></data>
+  <data name="en_g_lammenhorn"><![CDATA[Lammenhorn 3190 m]]></data>
+  <data name="en_g_lenzspitze"><![CDATA[Lenzspitze 4293 m]]></data>
+  <data name="en_g_mittaghorn"><![CDATA[Mittaghorn 3143 m]]></data>
+  <data name="en_g_nadelhorn"><![CDATA[Nadelhorn 4327 m]]></data>
+  <data name="en_g_richtung_moro"><![CDATA[Richtung Monte-Moro-Pass]]></data>
+  <data name="en_g_richtung_saasfee"><![CDATA[Richtung Saas-Fee]]></data>
+  <data name="en_g_schilthorn"><![CDATA[Schilthorn 3402 m]]></data>
+  <data name="en_g_simelihorn"><![CDATA[Simelihorn 3124 m]]></data>
+  <data name="en_g_staldenried"><![CDATA[Staldenried]]></data>
+  <data name="en_g_stockhorn"><![CDATA[Stockhorn 3212 m]]></data>
+  <data name="en_g_strahlhorn"><![CDATA[Strahlhorn 3194 m]]></data>
+  <data name="en_g_wannihorn"><![CDATA[Wannihorn 3116 m]]></data>
+  <data name="en_g_wilerhorn"><![CDATA[Wilerhorn 3307 m]]></data>
+  <data name="en_g_wiwannihorn"><![CDATA[Wiwannihorn 3000 m]]></data>
+</krpano>

@@ -21,6 +21,8 @@
   <include url="%FIRSTXML%/alpenblickpano_core.xml"/>
   <!-- Tour Messages -->
   <include url="%FIRSTXML%/alpenblickpano_messages_en.xml"/>
+  <!-- Gipfelbeschriftung -->
+  <include url="%FIRSTXML%/gipfel.xml"/>
 
   <action name="startup">
 
