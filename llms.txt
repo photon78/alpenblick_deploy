@@ -33,11 +33,11 @@ Sprachen: Deutsch (Standard), Französisch, Englisch.
 
 - [Wandern](https://www.alpenblick.swiss/aktivitaeten/wandern/): Wanderparadies Moosalp-Region ab Zeneggen. Routen für alle Niveaus.
 - [Biken](https://www.alpenblick.swiss/aktivitaeten/biken/): MTB und E-Bike in der Region. Abschliessbarer Velokeller, Werkstatt, Verleih bei Kens Bike Shop.
-- [Lage & Anreise](https://www.alpenblick.swiss/ueber-uns/lage/): 9 km oberhalb Visp, Busverbindung zur Moosalp, kostenfreier Parkplatz, E-Ladestation. Zermatt ~45 Min., Saas-Fee ~40 Min.
+- [Lage & Anreise](https://www.alpenblick.swiss/ueber-uns/lage/): 9 km oberhalb Visp, Busverbindung zur Moosalp, kostenfreier Parkplatz, E-Ladestation. Zermatt ca. 1 Std. (via Täsch), Saas-Fee ca. 45 Min.
 
 ### Über uns
 
-- [Portrait & Geschichte](https://www.alpenblick.swiss/ueber-uns/portrait/): Drei Generationen Familie Kenzelmann seit 1935. Josef und Katharina (Gründer), Klaus und Elsbeth (Ausbau 1978–1980), Christoph (seit 2007).
+- [Portrait & Geschichte](https://www.alpenblick.swiss/ueber-uns/portrait/): Drei Generationen Familie Kenzelmann seit 1936. Josef und Katharina (Gründer), Klaus und Elsbeth (Ausbau 1978–1980), Christoph (seit 2007).
 - [Kontakt](https://www.alpenblick.swiss/ueber-uns/kontakt/): Kontaktformular und Anfahrt.
 
 ### Medien
